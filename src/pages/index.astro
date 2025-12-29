@@ -1,4 +1,27 @@
 ---
+const pageTitle = "Welcome to the autobiography (& forgotten history) of the great Charles Sui-Bunting"
+
+const identity = {
+	  firstName: "Charles",
+  middleName: "Sui",
+  lastName: "Bunting",
+  fullName: "Charles Sui-Bunting",
+  birthYear: 1842,
+  deathYear: "unknown",
+  birthplace: "Bombay, India",
+}
+
+const skills = [
+  "Eating biscuits",
+  "Tying his shoelaces with one hand",
+  "Ripping apples in half",
+  "Singing with his mouth closed",
+  "Eating his greens",
+]
+
+const happy = true;
+const finished = false;
+const goal = 3;
 
 ---
 
@@ -8,17 +31,23 @@
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<title>{pageTitle}</title>
 	</head>
 	<body>
 	<a href="/">Home</a>
-        <a href="/why">Why</a>
-		<a href="/rememberingcharles">Remembering Charles</a>
+    <a href="/why/">Why</a>
+    <a href="/rememberingcharles/">Remembering {identity.firstName}</a>
+    <a href="/tales/">Tales</a>
 
-		<h1>Welcome to the autobiography (& forgotten history) of the great Charles Sui-Bunting</h1>
-		
-        <p>Dear reader, sit back and enjoy the fruits of history - as we revisit the wholly uneventful life of Charles Sui-Bunting.</p>
+		<h1>{pageTitle}</h1>
 
-        <p> Charles Sui-Bunting was born in 1842, to a Chinese mother - Mei Sui (loosely translates to "Grateful Abundance" in Mandarin) and a British Father - Donald Bunting. </p>
+        <p>Dear reader, sit back and enjoy the fruits of history - as we revisit the wholly uneventful life of Charles Sui-Bunting. </p>
+
+		{happy && <p>I am happy to be learning Astro!</p>}
+
+		{finished && <p>I finished this tutorial!</p>}
+
+		{goal === 3 ? <p>My goal is to finish in 3 days.</p> : <p>My goal is not 3 days.</p>}
+
 	</body>
 </html>
